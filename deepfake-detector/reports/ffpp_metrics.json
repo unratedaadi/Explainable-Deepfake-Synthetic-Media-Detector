@@ -1,0 +1,105 @@
+{
+  "dataset": "FaceForensics++ c23 subset via src/fetch_ffpp_subset.py (official identity-disjoint splits; 36 train / 14 val / 20 test pairs)",
+  "frames": {
+    "train": 900,
+    "val": 350,
+    "test": 500
+  },
+  "videos_test": 100,
+  "selected_on_val": "rf_logreg_ensemble",
+  "val_selection": {
+    "random_forest": {
+      "auc": 0.6155102040816327,
+      "accuracy@0.5": 0.8,
+      "ece": 0.076647768261483,
+      "brier": 0.16065801380144365
+    },
+    "hist_gradient_boosting": {
+      "auc": 0.6125,
+      "accuracy@0.5": 0.7685714285714286,
+      "ece": 0.15682812139506466,
+      "brier": 0.183205416006513
+    },
+    "logistic_regression": {
+      "auc": 0.6080612244897959,
+      "accuracy@0.5": 0.6428571428571429,
+      "ece": 0.21073734866291027,
+      "brier": 0.22103674077359967
+    },
+    "rf_logreg_ensemble": {
+      "auc": 0.6263775510204082,
+      "accuracy@0.5": 0.7571428571428571,
+      "ece": 0.1281364377681274,
+      "brier": 0.17765592394537372
+    }
+  },
+  "test_frame_level": {
+    "auc": 0.6338,
+    "accuracy@0.5": 0.748,
+    "ece": 0.14810311862588674,
+    "brier": 0.17844461793399255
+  },
+  "test_video_level": {
+    "auc": 0.67625,
+    "accuracy@0.5": 0.78,
+    "ece": 0.13591183870927573,
+    "brier": 0.17131656681288404
+  },
+  "test_video_auc_per_method_vs_real": {
+    "Deepfakes": 0.7725,
+    "Face2Face": 0.7324999999999999,
+    "FaceSwap": 0.4175,
+    "NeuralTextures": 0.7825
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "thresholds": {
+      "0": 0.1540255506480699,
+      "1": 0.4738997624909872
+    },
+    "test_frame_diagnostics": {
+      "coverage": 0.912,
+      "coverage_per_class": {
+        "REAL": 0.92,
+        "FAKE": 0.91
+      },
+      "mean_set_size": 1.784,
+      "frac_singleton_real": 0.108,
+      "frac_singleton_fake": 0.108,
+      "frac_both_review": 0.784,
+      "frac_empty": 0.0
+    }
+  },
+  "proxy_ablation_model_zero_shot_on_ffpp_test": {
+    "frame_level": {
+      "auc": 0.56365,
+      "accuracy@0.5": 0.556,
+      "ece": 0.26694150168398334,
+      "brier": 0.2441139292305641
+    },
+    "video_level": {
+      "auc": 0.56,
+      "accuracy@0.5": 0.52,
+      "ece": 0.2669415016839834,
+      "brier": 0.24055394969454272
+    }
+  },
+  "feature_importances": {
+    "hf_energy_ratio": 0.06293285219199268,
+    "fft_mid_ratio": 0.06390118635581232,
+    "noise_std_interior": 0.09562889167714439,
+    "noise_ratio_in_out": 0.0436893917484204,
+    "ela_ratio_in_out": 0.08205082045441686,
+    "boundary_grad_ratio": 0.09207273319276518,
+    "blockiness_ratio": 0.03050562700524344,
+    "color_diff_ring": 0.03001893576422667,
+    "chroma_std_interior": 0.048940214845525035,
+    "saturation_mean": 0.037363039386224865,
+    "lap_ratio_in_out": 0.031001807777267507,
+    "noise_lr_asym": 0.08813864125662323,
+    "noise_tb_asym": 0.09873568866472383,
+    "resample_peak": 0.0730023114844773,
+    "grad_entropy": 0.030684476756595826,
+    "skin_hf_lower": 0.09133338079270242
+  }
+}

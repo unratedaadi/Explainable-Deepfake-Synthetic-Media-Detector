@@ -1,0 +1,5 @@
+FaceForensics++ (c23) subset — see src/fetch_ffpp_subset.py docstring.
+Video mirror: https://huggingface.co/datasets/gonnerthetooner/FaceForensics
+Splits: official ondyari/FaceForensics dataset/splits/*.json (identity-disjoint).
+Pairs per split: {'train': 36, 'val': 14, 'test': 20}; methods: original + ['Deepfakes', 'Face2Face', 'FaceSwap', 'NeuralTextures']; 5 evenly spaced face-crop frames per video.
+Research use only. Cite: Rosessler et al., ICCV 2019.

@@ -1,0 +1,121 @@
+{
+  "dataset": "proxy synthetic manipulations of portrait photos (see make_synthetic.py)",
+  "n_samples": 136,
+  "n_identities": 17,
+  "fake_rate": 0.625,
+  "candidates_oof_identity_heldout": {
+    "random_forest": {
+      "auc": 0.7370242214532873,
+      "accuracy@0.5": 0.6691176470588235,
+      "ece": 0.06930322785214263,
+      "brier": 0.19668030799861155
+    },
+    "hist_gradient_boosting": {
+      "auc": 0.7349480968858132,
+      "accuracy@0.5": 0.6397058823529411,
+      "ece": 0.3028719689048388,
+      "brier": 0.3027687196872856
+    },
+    "logistic_regression": {
+      "auc": 0.730565167243368,
+      "accuracy@0.5": 0.6838235294117647,
+      "ece": 0.115922818826634,
+      "brier": 0.21682580481527597
+    },
+    "rf_logreg_ensemble": {
+      "auc": 0.7457900807381775,
+      "accuracy@0.5": 0.6985294117647058,
+      "ece": 0.05905703092388353,
+      "brier": 0.19649529977721364
+    }
+  },
+  "selected_model": "rf_logreg_ensemble",
+  "by_variant": {
+    "fake_blend": {
+      "n": 17,
+      "mean_p_fake": 0.4808200706366832,
+      "recall@0.5": 0.4117647058823529,
+      "specificity@0.5": null
+    },
+    "fake_color": {
+      "n": 17,
+      "mean_p_fake": 0.636353196930355,
+      "recall@0.5": 0.8823529411764706,
+      "specificity@0.5": null
+    },
+    "fake_resample": {
+      "n": 17,
+      "mean_p_fake": 0.7176868072664713,
+      "recall@0.5": 1.0,
+      "specificity@0.5": null
+    },
+    "fake_smooth": {
+      "n": 17,
+      "mean_p_fake": 0.9073388505588266,
+      "recall@0.5": 1.0,
+      "specificity@0.5": null
+    },
+    "fake_warp": {
+      "n": 17,
+      "mean_p_fake": 0.506253569423732,
+      "recall@0.5": 0.47058823529411764,
+      "specificity@0.5": null
+    },
+    "real_clean": {
+      "n": 17,
+      "mean_p_fake": 0.5165769429381948,
+      "recall@0.5": null,
+      "specificity@0.5": 0.47058823529411764
+    },
+    "real_jpeg75": {
+      "n": 17,
+      "mean_p_fake": 0.4660446790489421,
+      "recall@0.5": null,
+      "specificity@0.5": 0.7058823529411765
+    },
+    "real_resize": {
+      "n": 17,
+      "mean_p_fake": 0.4404116739408901,
+      "recall@0.5": null,
+      "specificity@0.5": 0.6470588235294118
+    }
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "target_coverage": 0.9,
+    "thresholds": {
+      "0": 0.3086072239276436,
+      "1": 0.3446362867488181
+    },
+    "diagnostics_oof": {
+      "coverage": 0.9191176470588235,
+      "coverage_per_class": {
+        "REAL": 0.9215686274509803,
+        "FAKE": 0.9176470588235294
+      },
+      "mean_set_size": 1.5661764705882353,
+      "frac_singleton_real": 0.1323529411764706,
+      "frac_singleton_fake": 0.3014705882352941,
+      "frac_both_review": 0.5661764705882353,
+      "frac_empty": 0.0
+    }
+  },
+  "feature_importances": {
+    "hf_energy_ratio": 0.07076721325811369,
+    "fft_mid_ratio": 0.06684369089992558,
+    "noise_std_interior": 0.031820543566379575,
+    "noise_ratio_in_out": 0.06336954710018851,
+    "ela_ratio_in_out": 0.10432153012277506,
+    "boundary_grad_ratio": 0.044413565321383276,
+    "blockiness_ratio": 0.049638087046933205,
+    "color_diff_ring": 0.06402698340671288,
+    "chroma_std_interior": 0.12092700028544873,
+    "saturation_mean": 0.02603505270666966,
+    "lap_ratio_in_out": 0.07120977686643452,
+    "noise_lr_asym": 0.02941176467777315,
+    "noise_tb_asym": 0.020759101358901914,
+    "resample_peak": 0.15335498225305022,
+    "grad_entropy": 0.03538484747212067,
+    "skin_hf_lower": 0.04771631297370062
+  }
+}
