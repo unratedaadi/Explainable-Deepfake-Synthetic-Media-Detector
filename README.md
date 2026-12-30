@@ -254,4 +254,3 @@ PROPOSAL.md               CAIR × Reagvis research pitch + 12-week plan
   Grad-CAM (Selvaraju et al., ICCV'17); conformal prediction
   (Vovk et al.; Romano et al. CQR) — MAPIE implements the same Mondrian
   constructions used in `src/conformal.py`.
-# Explainable-Deepfake-Synthetic-Media-Detector
